@@ -139,7 +139,7 @@ exact form and field.
 |---|---|
 | Authentication | Entra ID OIDC auth-code flow (MSAL, app roles → platform roles). Demo mode: local accounts, PBKDF2-HMAC-SHA256 (210k iters). |
 | Session | Short-lived JWT in httpOnly SameSite=Lax cookie; sliding renewal on `/me`; `EIO_SESSION_TIMEOUT_MINUTES`. |
-| CSRF | Double-submit cookie (`eio_csrf` + `X-CSRF-Token`) enforced by middleware on every mutating `/api` call. |
+| CSRF | Middleware enforces the double-submit pair (`eio_csrf` cookie and `X-CSRF-Token` header) on every mutating `/api` call except `POST /api/auth/login`, which mints the pair. See [`_CSRF_EXEMPT` in `backend/app/main.py`](../backend/app/main.py#L96-L100). |
 | RBAC | Explicit permission matrix (`core/rbac.py`); every route declares its permission; denials are audited. |
 | Brute force | Per-username+IP lockout (5 attempts / 15 min). |
 | Secrets | Passwords travel request-body → job → PowerShell **stdin** (never argv, never logs, never storage). Generated passwords shown once in job results only. Entra client secret via env/vault. |

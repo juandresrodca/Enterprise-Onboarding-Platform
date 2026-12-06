@@ -2,9 +2,10 @@
 
 Base path: `/api`. Interactive OpenAPI docs at `/api/docs`.
 
-Authentication: session cookie (`eio_session`, httpOnly). All mutating
-requests additionally require the `X-CSRF-Token` header mirroring the
-`eio_csrf` cookie. Errors return `{"detail": ..., "code": ...}`.
+Authentication: session cookie (`eio_session`, httpOnly).
+All mutating requests except `POST /api/auth/login` require the
+`X-CSRF-Token` header to match the `eio_csrf` cookie. The login route mints
+the pair. Errors return `{"detail": ..., "code": ...}`.
 
 ## Auth
 
