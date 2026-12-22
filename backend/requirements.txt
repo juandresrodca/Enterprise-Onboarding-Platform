@@ -1,9 +1,9 @@
 fastapi>=0.115,<1.0
-uvicorn[standard]>=0.30
+uvicorn[standard]>=0.54.0
 pydantic>=2.14.1
-pydantic-settings>=2.4
+pydantic-settings>=2.16.3
 python-multipart>=0.0.32
 PyJWT>=2.15.1
 msal>=1.39.0
-openpyxl>=3.1
+openpyxl>=3.1.5
 fpdf2>=2.8.9
