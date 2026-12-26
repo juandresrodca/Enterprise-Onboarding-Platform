@@ -96,6 +96,9 @@ this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ### Fixed
 
+- The architecture and API docs now explain that `POST /api/auth/login` is
+  exempt from the CSRF check because it mints the cookie and token pair
+  ([#54](https://github.com/juandresrodca/Enterprise-Onboarding-Platform/issues/54)).
 - The setup guides said Node 20 or later. Since the Astro 7 upgrade the frontend
   needs Node 22.23.4 or later and exits on anything older, so `README.md`,
   `CONTRIBUTING.md`, `docs/INSTALLATION.md` and `docs/lab.md` now say that.
