@@ -160,7 +160,7 @@ enterprise-onboarding/
 ├── backend/         FastAPI app (api/ services/ models/ core/) + pytest suite
 ├── powershell/      OnboardingCommon module + production scripts + tests
 ├── docker/          Dockerfiles + nginx config; docker-compose.yml at root
-├── docs/            Architecture, installation, admin/dev guides, API, deployment
+├── docs/            Architecture, setup, operations and API reference; see Documentation below
 └── logs/            Structured JSONL logs (backend + PowerShell)
 ```
 
